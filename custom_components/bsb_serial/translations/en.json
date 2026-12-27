@@ -1,0 +1,74 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "BSB-Anschluss",
+        "data": {
+          "port": "Serieller Port",
+          "invert": "UART-Daten invertieren",
+          "own_address": "Eigene Busadresse",
+          "dest_address": "Zieladresse (Regler)",
+          "device_family": "Gerätefamilie",
+          "device_variant": "Gerätevariante",
+          "scan_on_start": "Beim Start alle Parameter abfragen",
+          "room_sensor_1": "Raumtemperatursensor Heizkreis 1 (optional, wird an die Heizung gesendet)",
+          "room_sensor_2": "Raumtemperatursensor Heizkreis 2 (optional, wird an die Heizung gesendet)",
+          "room_resend_minutes": "Raumtemperatur zusätzlich alle x Minuten senden (0 = nur bei Änderung)",
+          "log_telegrams": "Alle Telegramme im Protokoll anzeigen"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Port lässt sich nicht öffnen"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "port": "Serieller Port",
+          "invert": "UART-Daten invertieren",
+          "own_address": "Eigene Busadresse",
+          "dest_address": "Zieladresse (Regler)",
+          "device_family": "Gerätefamilie",
+          "device_variant": "Gerätevariante",
+          "scan_on_start": "Beim Start alle Parameter abfragen",
+          "room_sensor_1": "Raumtemperatursensor Heizkreis 1 (optional, wird an die Heizung gesendet)",
+          "room_sensor_2": "Raumtemperatursensor Heizkreis 2 (optional, wird an die Heizung gesendet)",
+          "room_resend_minutes": "Raumtemperatur zusätzlich alle x Minuten senden (0 = nur bei Änderung)",
+          "log_telegrams": "Alle Telegramme im Protokoll anzeigen"
+        }
+      }
+    }
+  },
+  "services": {
+    "query": {
+      "name": "Parameter abfragen",
+      "description": "Fragt einen Parameter ab.",
+      "fields": {
+        "parameter": {
+          "name": "Parameternummer",
+          "description": "z. B. 8700"
+        }
+      }
+    },
+    "scan": {
+      "name": "Alle Parameter abfragen",
+      "description": "Fragt einen Bereich ab und schreibt bsb_scan.txt.",
+      "fields": {
+        "start": {
+          "name": "Von",
+          "description": "Erste Parameternummer"
+        },
+        "end": {
+          "name": "Bis",
+          "description": "Letzte Parameternummer"
+        }
+      }
+    },
+    "stop_scan": {
+      "name": "Abfrage stoppen",
+      "description": "Bricht die laufende Abfrage ab."
+    }
+  }
+}

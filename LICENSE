@@ -1,0 +1,6 @@
+Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)
+https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+
+Diese Integration baut auf BSB-LAN auf (https://github.com/fredlcore/BSB-LAN), das unter
+derselben Lizenz steht. Die Parametertabelle custom_components/bsb_serial/params.json wurde aus
+BSB-LAN v2.2.3 erzeugt, Protokoll und Dekodierung wurden nach BSB-LAN nachgebildet.

@@ -1,0 +1,17 @@
+{
+  "domain": "bsb_serial",
+  "name": "BSB seriell (Brötje)",
+  "codeowners": [
+    "@micha3l41"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/micha3l41/bsb_serial",
+  "integration_type": "device",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/micha3l41/bsb_serial/issues",
+  "requirements": [
+    "pyserial==3.5"
+  ],
+  "single_config_entry": true,
+  "version": "0.5.0"
+}

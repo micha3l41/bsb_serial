@@ -1,0 +1,158 @@
+views:
+- title: Heizung
+  icon: mdi:radiator
+  type: sections
+  max_columns: 3
+  sections:
+  - cards:
+    - type: heading
+      heading: Jetzt
+      icon: mdi:fire
+    - type: markdown
+      content: |-
+        {% set aussen = states('sensor.heizung_aussentemperatur') %}
+        {% set mod = states('sensor.heizung_brennermodulation') | float(0) %}
+        {% set kessel = states('sensor.heizung_kesseltemperatur') %}
+        {% set ruecklauf = states('sensor.heizung_kesselrucklauftemperatur') %}
+        ## {{ '🔥 Brenner läuft mit ' ~ (mod | round(0) | int) ~ ' %' if mod > 0 else '💤 Brenner ist aus' }}
+        Draußen **{{ aussen }} °C** · Kessel **{{ kessel }} °C** · Warmwasser **{{ states('sensor.heizung_trinkwassertemperatur') }} °C**
+        {% if is_number(kessel) and is_number(ruecklauf) %}
+        Spreizung Vorlauf/Rücklauf: **{{ (kessel | float - ruecklauf | float) | round(1) }} K**
+        {% endif %}
+        {% set h = states('sensor.heizung_betriebsstunden_brenner') %}
+        {% set s = states('sensor.heizung_brennerstarts') %}
+        {% if is_number(h) and is_number(s) and s | float > 0 %}
+        Ein Brennerlauf dauert im Schnitt **{{ (h | float * 60 / s | float) | round(1) }} Minuten**.
+        {% endif %}
+    - type: conditional
+      conditions:
+      - condition: state
+        entity: binary_sensor.heizung_storung
+        state: 'on'
+      card:
+        type: markdown
+        content: |-
+          ## ⚠️ Störung
+          {{ states('sensor.heizung_storungsmeldung') }}
+    - type: gauge
+      entity: sensor.heizung_brennermodulation
+      name: Brennermodulation
+      needle: true
+      min: 0
+      max: 100
+    - type: tile
+      entity: sensor.heizung_status_kessel
+      name: Kessel
+      icon: mdi:water-boiler
+      color: deep-orange
+    - type: tile
+      entity: sensor.heizung_geblasesollwert
+      name: Gebläse Soll
+      icon: mdi:fan
+    - type: tile
+      entity: binary_sensor.heizung_storung
+      name: Störung
+  - cards:
+    - type: heading
+      heading: Räume
+      icon: mdi:home-thermometer
+    - type: thermostat
+      entity: climate.heizung_heizkreis_1
+      name: Heizkreis 1
+      features:
+      - type: climate-preset-modes
+        style: icons
+      - type: climate-hvac-modes
+    - type: thermostat
+      entity: climate.heizung_heizkreis_2
+      name: Heizkreis 2
+      features:
+      - type: climate-preset-modes
+        style: icons
+      - type: climate-hvac-modes
+    - type: tile
+      entity: sensor.heizung_status_heizkreis_1
+      name: Status HK1
+      icon: mdi:radiator
+    - type: tile
+      entity: sensor.heizung_status_heizkreis_2
+      name: Status HK2
+      icon: mdi:heating-coil
+  - cards:
+    - type: heading
+      heading: Warmwasser
+      icon: mdi:water-thermometer
+    - type: thermostat
+      entity: water_heater.heizung_trinkwasser
+      name: Trinkwasser
+      features:
+      - type: water-heater-operation-modes
+    - type: tile
+      entity: sensor.heizung_status_trinkwasser
+      name: Status
+      icon: mdi:shower
+      color: blue
+  - column_span: 3
+    cards:
+    - type: heading
+      heading: Die letzten 24 Stunden
+      icon: mdi:chart-line
+    - type: history-graph
+      title: Kessel
+      hours_to_show: 24
+      entities:
+      - entity: sensor.heizung_kesseltemperatur
+        name: Kessel
+      - entity: sensor.heizung_kesselrucklauftemperatur
+        name: Rücklauf
+      - entity: sensor.heizung_kesselsollwert
+        name: Soll
+    - type: history-graph
+      title: Brenner
+      hours_to_show: 24
+      entities:
+      - entity: sensor.heizung_brennermodulation
+        name: Modulation
+    - type: history-graph
+      title: Heizkreise
+      hours_to_show: 24
+      entities:
+      - entity: sensor.heizung_vorlauftemperatur_hk1
+        name: Vorlauf HK1
+      - entity: sensor.heizung_vorlauftemperatur_hk2
+        name: Vorlauf HK2
+      - entity: sensor.heizung_aussentemperatur
+        name: Außen
+    - type: history-graph
+      title: Warmwasser
+      hours_to_show: 24
+      entities:
+      - entity: sensor.heizung_trinkwassertemperatur
+        name: Ist
+      - entity: sensor.heizung_trinkwassersollwert
+        name: Soll
+  - column_span: 3
+    cards:
+    - type: heading
+      heading: Zähler
+      icon: mdi:counter
+    - type: tile
+      entity: sensor.heizung_brennerstarts
+      name: Brennerstarts
+      icon: mdi:restart
+    - type: tile
+      entity: sensor.heizung_betriebsstunden_brenner
+      name: Brennerstunden
+      icon: mdi:timer-outline
+    - type: tile
+      entity: sensor.heizung_betriebsstunden_heizbetrieb
+      name: Heizbetrieb
+      icon: mdi:radiator
+    - type: tile
+      entity: sensor.heizung_betriebsstunden_trinkwasser
+      name: Trinkwasserbetrieb
+      icon: mdi:water
+    - type: tile
+      entity: sensor.heizung_ionisationsstrom
+      name: Ionisationsstrom
+      icon: mdi:flash
