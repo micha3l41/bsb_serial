@@ -1,0 +1,28 @@
+query:
+  fields:
+    parameter:
+      required: true
+      example: 8700
+      selector:
+        number:
+          min: 0
+          max: 20000
+          step: 0.1
+          mode: box
+scan:
+  fields:
+    start:
+      default: 0
+      selector:
+        number:
+          min: 0
+          max: 20000
+          mode: box
+    end:
+      default: 9999
+      selector:
+        number:
+          min: 0
+          max: 20000
+          mode: box
+stop_scan:
